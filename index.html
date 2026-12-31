@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HueForge — Colour Palette Studio</title>
+<meta name="description" content="Generate harmonious colour palettes, lock the colours you love, check WCAG contrast and export CSS variables.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo" aria-hidden="true"></span><div><h1>HueForge</h1><p>Colour palette studio</p></div></div>
+  <div class="actions">
+    <label class="mode">Harmony
+      <select id="harmony">
+        <option value="analogous">Analogous</option>
+        <option value="complementary">Complementary</option>
+        <option value="triadic">Triadic</option>
+        <option value="monochrome">Monochrome</option>
+        <option value="random">Random</option>
+      </select>
+    </label>
+    <button id="generate" class="primary">Generate <kbd>Space</kbd></button>
+    <button id="save">Save palette</button>
+  </div>
+</header>
+
+<main>
+  <section id="palette" class="palette" aria-label="Current palette"></section>
+
+  <section class="panel-grid">
+    <article class="panel">
+      <h2>Export</h2>
+      <p class="muted">Copy-ready CSS custom properties for the current palette.</p>
+      <pre id="cssOut" tabindex="0"></pre>
+      <div class="row">
+        <button id="copyCss">Copy CSS</button>
+        <button id="downloadJson">Download JSON</button>
+      </div>
+      <p id="toast" class="toast" role="status" aria-live="polite"></p>
+    </article>
+
+    <article class="panel">
+      <h2>Contrast check</h2>
+      <p class="muted">WCAG contrast of each colour against white and near-black text. AA needs 4.5:1 for normal text.</p>
+      <div id="contrast" class="contrast"></div>
+    </article>
+
+    <article class="panel">
+      <h2>Saved palettes</h2>
+      <p class="muted">Stored only in your browser (localStorage). Click one to load it.</p>
+      <div id="saved" class="saved"></div>
+    </article>
+  </section>
+</main>
+<footer>HueForge is a client-side demo — no colours leave your browser. Press <kbd>Space</kbd> to generate, click a swatch to copy its hex.</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
